@@ -1,13 +1,13 @@
 # EXPERIMENT-01-INTERFACING-A-DIGITAL-OUTPUT-TO-IOT-DEVELOPMENT-BOARD
 
 
-**DATE:**
+**DATE:** 4/12/2026
 
-**NAME:**
+**NAME:** AANANDHA KANNAN s
 
-**ROLL NO:**
+**ROLL NO:** 212224040003
 
-**DEPARTMENT:**
+**DEPARTMENT:** CSE
 
 ## Aim
 
@@ -99,10 +99,40 @@ With its power-efficient design, built-in LoRaWAN support, and flexible communic
 ## STM 32 CUBE PROGRAM
 
 ```
+#include "main.h"
+
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART2_UART_Init(void);
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+
+  MX_GPIO_Init();
+  MX_USART2_UART_Init();
+  
+  while (1)
+  {
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_SET);
+	  HAL_Delay(5000);
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_RESET);
+	  HAL_Delay(5000);
+  }
+}
 // Your STM 32 CUBE Program code here
 ```
 
 ## OUTPUT
+<img width="1091" height="634" alt="image" src="https://github.com/user-attachments/assets/53ea9800-9c68-434e-98d0-83c4897163ef" />
+<img width="1083" height="642" alt="Screenshot 2026-12-04 081408" src="https://github.com/user-attachments/assets/693ca92d-ea7f-49a8-a059-4f411828e059" />
+
+
+<img width="1102" height="615" alt="Screenshot 2026-12-04 081341" src="https://github.com/user-attachments/assets/0e1c5e9a-cc81-4827-a7be-9d8ebf62eb8e" />
+<img width="1083" height="601" alt="Screenshot 2026-12-04 081349" src="https://github.com/user-attachments/assets/101d0bf8-5530-48d3-bbe6-b193631f3698" />
 
 ## Result
 
